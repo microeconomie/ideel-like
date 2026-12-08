@@ -1911,3 +1911,10 @@ html.is-budgets-page body::-webkit-scrollbar,
     justify-self: center;
   }
 }
+
+/* Retour au portail */
+.portail-link {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+}
