@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=budgets-6">
+<link rel="stylesheet" href="style.css?v=budgets-7">
 </head>
 <body>
 
@@ -55,6 +55,14 @@
   </div>
 </div>
 
+<div id="pending-screen" class="screen-center hidden">
+  <div class="auth-card pending-card">
+    <h1 class="pending-title">Accès en attente</h1>
+    <p class="pending-text">Ton compte <b id="pending-email"></b> existe bien, mais il n'a pas encore accès à Ideel like. Demande un lien d'invitation à la personne qui gère l'app, puis ouvre-le en étant connecté(e) avec ce compte.</p>
+    <button type="button" class="btn btn-ghost" id="pending-logout">Se déconnecter</button>
+  </div>
+</div>
+
 <div id="app-shell" class="app-shell hidden">
   <aside class="sidebar">
     <div class="brand">Ideel<span class="brand-dot">-like</span></div>
@@ -78,7 +86,7 @@
 
     <div class="sidebar-footer">
       <p id="user-email" class="user-email"></p>
-      <a href="/portail/" class="btn btn-ghost portail-link">Portail</a>
+      <a href="/portail/" class="btn btn-ghost portail-link" hidden>Portail</a>
       <button type="button" id="logout-btn" class="btn btn-ghost">Se déconnecter</button>
     </div>
   </aside>
@@ -263,6 +271,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-<script src="app.js?v=budgets-5"></script>
+<script src="app.js?v=budgets-6"></script>
 </body>
 </html>

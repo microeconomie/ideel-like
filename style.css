@@ -1918,3 +1918,11 @@ html.is-budgets-page body::-webkit-scrollbar,
   text-decoration: none;
   text-align: center;
 }
+
+/* Accès en attente (compte sans accès à Ideel like) */
+.pending-card { text-align: center; }
+.pending-title { margin: 0 0 10px; font-size: 1.35rem; }
+.pending-text { margin: 0 0 20px; line-height: 1.55; opacity: .8; }
+.pending-text b { word-break: break-all; }
+.pending-card .btn { width: 100%; }
+.portail-link[hidden] { display: none !important; }

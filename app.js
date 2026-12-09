@@ -204,8 +204,12 @@ el.signupForm.addEventListener('submit', async (event) => {
 el.logoutBtn.addEventListener('click', async () => {
   await sb.auth.signOut();
 });
+document.getElementById('pending-logout').addEventListener('click', async () => {
+  await sb.auth.signOut();
+});
 
 function showAuthScreen() {
+  document.getElementById('pending-screen').classList.add('hidden');
   el.loading.classList.add('hidden');
   el.appShell.classList.add('hidden');
   el.authScreen.classList.remove('hidden');
@@ -218,7 +222,31 @@ function showAuthScreen() {
   resetBudget();
 }
 
-function showAppShell(session) {
+// Accès : table public.app_access (chaque compte ne lit que ses lignes). Sans accès à ideel-like,
+// écran d'attente. Lien Portail seulement pour l'admin ou un compte qui a au moins 2 apps.
+// En cas d'erreur réseau, on laisse l'app charger (la base protège de toute façon).
+async function fetchMyAccess() {
+  try {
+    const { data, error } = await sb.schema('public').from('app_access').select('app');
+    if (error) return null;
+    return new Set((data || []).map((r) => r.app));
+  } catch (_) { return null; }
+}
+
+async function showAppShell(session) {
+  const acc = await fetchMyAccess();
+  const pending = document.getElementById('pending-screen');
+  if (acc && !acc.has('ideel-like')) {
+    el.loading.classList.add('hidden');
+    el.authScreen.classList.add('hidden');
+    el.appShell.classList.add('hidden');
+    document.getElementById('pending-email').textContent = session.user.email;
+    pending.classList.remove('hidden');
+    return;
+  }
+  pending.classList.add('hidden');
+  const portail = document.querySelector('.portail-link');
+  if (portail) portail.hidden = !(acc && (acc.has('admin') || [...acc].filter((a) => a !== 'admin').length >= 2));
   el.loading.classList.add('hidden');
   el.authScreen.classList.add('hidden');
   el.appShell.classList.remove('hidden');
